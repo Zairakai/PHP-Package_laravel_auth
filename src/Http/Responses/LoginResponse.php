@@ -10,6 +10,10 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Fortify;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * The response to a login, in place of the one of Fortify: for a JSON request, two_factor set to false and the URL
+ * that the user wanted; otherwise a redirect to it, or to the redirect set for login.
+ */
 class LoginResponse implements LoginResponseContract
 {
     /**

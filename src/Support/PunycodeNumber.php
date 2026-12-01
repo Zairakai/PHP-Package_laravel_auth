@@ -23,6 +23,9 @@ class PunycodeNumber
 
     private const int TMIN = 1;
 
+    /**
+     * The bias after a delta, adapted as RFC 3492 asks.
+     */
     public static function adapt(int $delta, int $points, bool $first): int
     {
         $delta  = intdiv($delta, $first ? self::DAMP : 2);
@@ -37,6 +40,9 @@ class PunycodeNumber
         return $k + intdiv((self::BASE - self::TMIN + 1) * $delta, $delta + self::SKEW);
     }
 
+    /**
+     * The delta as a variable-length integer (RFC 3492), written with the letters a to z and the digits.
+     */
     public static function encodeDelta(int $delta, int $bias): string
     {
         $output = '';

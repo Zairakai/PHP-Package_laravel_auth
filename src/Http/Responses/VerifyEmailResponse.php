@@ -10,6 +10,10 @@ use Laravel\Fortify\Contracts\VerifyEmailResponse as VerifyEmailResponseContract
 use Laravel\Fortify\Fortify;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * The response to the verification of an email address, in place of the one of Fortify: for a JSON request, an empty
+ * response with the status 204; otherwise a redirect to the one set for email-verification, with verified=1.
+ */
 class VerifyEmailResponse implements VerifyEmailResponseContract
 {
     /**

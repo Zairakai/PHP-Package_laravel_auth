@@ -10,6 +10,10 @@ use Laravel\Fortify\Contracts\PasswordResetResponse as PasswordResetResponseCont
 use Laravel\Fortify\Fortify;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * The response to a password reset, in place of the one of Fortify: for a JSON request, the message of the status;
+ * otherwise a redirect to the one set for password-reset (the login page when the views are on), with the status.
+ */
 class PasswordResetResponse implements PasswordResetResponseContract
 {
     public function __construct(
