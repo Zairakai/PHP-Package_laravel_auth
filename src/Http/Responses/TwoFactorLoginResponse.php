@@ -10,6 +10,10 @@ use Laravel\Fortify\Contracts\TwoFactorLoginResponse as TwoFactorLoginResponseCo
 use Laravel\Fortify\Fortify;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * The response to a login with a two-factor code, in place of the one of Fortify: for a JSON request, an empty
+ * response with the status 204; otherwise a redirect to the URL that the user wanted, or to the one set for login.
+ */
 class TwoFactorLoginResponse implements TwoFactorLoginResponseContract
 {
     /**

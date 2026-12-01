@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Lang;
 use Zairakai\LaravelAuth\Observers\BlockedEmailDomainObserver;
 
 /**
+ * A domain that the email filter blocks, with the indicators that say why.
+ *
  * @property int                     $id
  * @property string                  $domain            the domain as it was given
  * @property string                  $normalized_domain the domain in lowercase and in ASCII (punycode), the one that is compared
@@ -25,6 +27,9 @@ class BlockedEmailDomain extends Model
         'indicators',
     ];
 
+    /**
+     * The table of the blocked domains has no timestamps.
+     */
     public function usesTimestamps(): bool
     {
         return false;

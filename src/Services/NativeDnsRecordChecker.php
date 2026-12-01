@@ -8,8 +8,15 @@ use ValueError;
 use Zairakai\LaravelAuth\Contracts\DnsRecordChecker;
 use Zairakai\LaravelAuth\Support\Punycode;
 
+/**
+ * Reads the DNS with the functions of PHP (checkdnsrr and getmxrr), on the domain in its ASCII form.
+ */
 class NativeDnsRecordChecker implements DnsRecordChecker
 {
+    /**
+     * Whether the domain has a record of this type. An MX counts only when it names a server: a null MX (RFC 7505)
+     * says that the domain takes no mail.
+     */
     public function hasRecords(string $domain, string $type): bool
     {
         // checkdnsrr() does not read an international domain: it needs its ASCII form

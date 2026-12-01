@@ -13,6 +13,10 @@ namespace Zairakai\LaravelAuth\Support;
  */
 class Punycode
 {
+    /**
+     * The domain in ASCII (punycode). With the intl extension it follows UTS #46; without it the built-in encoder
+     * takes over.
+     */
     public static function toAscii(string $domain): string
     {
         if ('' === $domain) {

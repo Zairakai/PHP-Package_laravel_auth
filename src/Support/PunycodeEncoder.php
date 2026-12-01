@@ -10,6 +10,9 @@ namespace Zairakai\LaravelAuth\Support;
  */
 class PunycodeEncoder
 {
+    /**
+     * The domain with each label that is not ASCII encoded in punycode.
+     */
     public static function encodeDomain(string $domain): string
     {
         return implode('.', array_map(
