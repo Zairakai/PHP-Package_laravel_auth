@@ -6,6 +6,9 @@ namespace Zairakai\LaravelAuth\Services;
 
 use Zairakai\LaravelAuth\Contracts\DnsRecordChecker;
 
+/**
+ * Tells whether a domain can receive mail: one record of the types that are set (MX by default) is enough.
+ */
 class EmailDomainDnsChecker
 {
     /**
@@ -16,6 +19,9 @@ class EmailDomainDnsChecker
         protected array $recordTypes = ['MX'],
     ) {}
 
+    /**
+     * Whether the domain has a record of one of the types that are set. An empty domain cannot receive mail.
+     */
     public function canReceiveMail(string $domain): bool
     {
         $normalizedDomain = mb_strtolower(trim($domain));

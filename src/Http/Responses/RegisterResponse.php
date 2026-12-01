@@ -10,6 +10,10 @@ use Laravel\Fortify\Contracts\RegisterResponse as RegisterResponseContract;
 use Laravel\Fortify\Fortify;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * The response to a registration, in place of the one of Fortify: for a JSON request, an empty response with the
+ * status 201; otherwise a redirect to the URL that the user wanted, or to the one set for register.
+ */
 class RegisterResponse implements RegisterResponseContract
 {
     /**

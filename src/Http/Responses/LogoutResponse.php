@@ -10,6 +10,10 @@ use Laravel\Fortify\Contracts\LogoutResponse as LogoutResponseContract;
 use Laravel\Fortify\Fortify;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * The response to a logout, in place of the one of Fortify: for a JSON request, an empty response with the status 204;
+ * otherwise a redirect to the one set for logout (the root by default).
+ */
 class LogoutResponse implements LogoutResponseContract
 {
     /**

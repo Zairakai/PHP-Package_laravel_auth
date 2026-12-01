@@ -7,6 +7,11 @@ namespace Zairakai\LaravelAuth\Services;
 use Zairakai\LaravelAuth\Data\EmailAdmissionResult;
 use Zairakai\LaravelAuth\Repositories\BlockedEmailDomainRepository;
 
+/**
+ * The email filter: it decides whether an address may be used. It checks, in this order, that the filter is on and
+ * applies to the context, that the address has a domain, that the domain is not blocked, and that it can receive mail.
+ * The blocklist and the DNS checks each have a switch in the config (email_filter).
+ */
 class EmailAdmissionPolicy
 {
     public function __construct(
@@ -15,6 +20,10 @@ class EmailAdmissionPolicy
         protected BlockedEmailDomainRepository $blockedEmailDomainRepository,
     ) {}
 
+    /**
+     * The verdict for an address in a context: allowed when the filter is off or does not apply to the context,
+     * otherwise denied with the reason.
+     */
     public function inspect(string $email, string $context = 'registration'): EmailAdmissionResult
     {
         if (

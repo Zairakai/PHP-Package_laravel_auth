@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-auth/-/raw/main/assets/icon.png" alt="Laravel Auth" width="160">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-auth/-/raw/main/assets/banner.png" alt="Laravel Auth: authentication for Laravel with Fortify and Sanctum" width="720">
 </p>
 
 # Laravel Auth
@@ -21,8 +21,6 @@
 
 Headless authentication bridge for Laravel applications: shared runtime for `laravel/fortify` and `laravel/sanctum`, with an email domain filter.
 
-**Documentation: [laravel-auth-279d17.gitlab.io][docs]**
-
 ## Features
 
 - **Fortify runtime**: one config file sets guard, prefix, home, middleware, limiters and the enabled features.
@@ -32,11 +30,9 @@ Headless authentication bridge for Laravel applications: shared runtime for `lar
 - **Lookalike domains**: a blocked domain keeps the form it was given, its normalized form and indicators of why it is blocked (Cyrillic or Greek characters, mixed alphabets, punycode), set by analysis or by hand. The indicators only describe: characters never block a domain by themselves.
 - **Headless**: views, domain-specific redirects and the user model stay in each application.
 
-## Requirements
+## Documentation
 
-PHP 8.4 or higher, Laravel 12 or 13, `laravel/fortify` and `laravel/sanctum`.
-
-The `intl` PHP extension is strongly recommended: the email filter uses it to read international domains (UTS #46). Without it a built-in punycode encoder takes over, which encodes the labels but applies no mapping and is not infallible.
+The [documentation site][docs] has the guides (the requirements, the configuration, the email domain filter and the responses of the endpoints) and the reference of the classes, read from the source.
 
 ## Install
 
@@ -44,139 +40,6 @@ The `intl` PHP extension is strongly recommended: the email filter uses it to re
 composer require zairakai/laravel-auth
 php artisan migrate
 ```
-
-The migration creates the `blocked_email_domains` table of the filter and loads by itself. Three tags publish what the application may want to own:
-
-```bash
-php artisan vendor:publish --tag=zairakai-config
-php artisan vendor:publish --tag=zairakai-migrations
-php artisan vendor:publish --tag=zairakai-translations
-```
-
-The published migration keeps the file name of the package, so `--force` publishes it again over the same file when the package changes it. Once it is published, set `load_migrations` to `false` (or `ZAIRAKAI_AUTH_LOAD_MIGRATIONS=false`), otherwise the table is created twice.
-
-## Configuration
-
-The package has one config file, `config/laravel-auth.php`.
-
-| Key | Role |
-| --- | --- |
-| `fortify` | shared Fortify runtime settings |
-| `features` | enabled Fortify features, with the options of two-factor authentication |
-| `sanctum` | stateful domains (`SANCTUM_STATEFUL_DOMAINS`) and guard |
-| `redirects` | redirect targets for HTML requests |
-| `email_filter` | the filter: `enabled`, `check_dns`, `dns_record_types`, `check_blocklist`, cache and `apply_to` |
-| `configure_runtime` | `true` by default: the package writes `fortify.*` and `sanctum.*` from `fortify`, `features`, `redirects` and `sanctum`. Set it to `false` to keep the settings of the application as they are |
-| `load_migrations` | `true` by default: the package loads its migration. Set it to `false` when the migration is published |
-
-## Email domain filter
-
-The `PublicEmailDomain` validation rule refuses an address whose domain is invalid, is blocked or cannot receive mail. It only runs for a context set to `true` in `email_filter.apply_to`: `registration` and `email_update` are on by default, `login` is off, and any other name is off until you add it.
-
-```php
-$request->validate([
-    'email' => ['required', 'email', app(PublicEmailDomain::class, ['context' => 'registration'])],
-]);
-```
-
-<details>
-<summary>Examples of the email filter</summary>
-
-```php
-use Zairakai\LaravelAuth\Models\BlockedEmailDomain;
-use Zairakai\LaravelAuth\Rules\PublicEmailDomain;
-
-// In a validation, with the context it applies to
-$request->validate([
-    'email' => ['required', 'email', app(PublicEmailDomain::class, ['context' => 'email_update'])],
-]);
-
-// Block a domain: the domain is stored as given, with its lowercase form
-BlockedEmailDomain::query()->create(['domain' => 'Mailinator.com']);
-
-// A lookalike domain (here a Cyrillic "а" in gmail): the analysis sets the indicators by itself
-$blocked = BlockedEmailDomain::query()->create(['domain' => "gm\u{0430}il.com"]);
-$blocked->indicators;       // ['non_ascii', 'cyrillic_characters', 'mixed_scripts']
-$blocked->indicator_labels; // the same, translated
-
-// Indicators chosen by hand are kept next to the detected ones
-BlockedEmailDomain::query()->create(['domain' => 'spam.example', 'indicators' => ['spam']]);
-```
-
-The validation fails with one of these reasons:
-
-| Reason | Meaning |
-| --- | --- |
-| `invalid_email_domain` | the address has no usable domain |
-| `unresolvable_email_domain` | the domain has none of the records of `dns_record_types`, `MX` by default (`check_dns`) |
-| `blocked_email_domain` | the domain is in the blocklist (`check_blocklist`) |
-
-A domain is accepted when it is not in the blocklist **and** it can receive mail: it has a mail server (an `MX` record, and not a null MX that says the domain takes no mail). Its characters do not matter: an international or lookalike domain that exists, has a mail server and is not blocked is valid. RFC 5321 also lets a domain without MX receive mail on its `A` or `AAAA` record, but a parked domain has them without any mail server, so `dns_record_types` is `['MX']` by default: add `'A'` and `'AAAA'` to accept those.
-
-The blocklist is read first, from the cache, and the DNS only for a domain that is not blocked. The whole blocklist is one cache entry (`email_filter.cache_prefix` followed by `all`), kept for `email_filter.cache_ttl` seconds: this suits a list of up to a few thousand domains. Creating, renaming and deleting a `BlockedEmailDomain` rebuilds the entry. A bulk query (`BlockedEmailDomain::query()->delete()`, `insert()`, `upsert()`) fires no model event: call `resolve(BlockedEmailDomainRepository::class)->refresh()` afterwards, which clears the entry and fills it again from the table.
-
-A blocked domain has three columns: `domain` (as given), `normalized_domain` (lowercase and in ASCII, that is punycode, unique, the one that is compared) and `indicators` (why it is blocked). Indicators set by analysis:
-
-| Indicator | Detected when |
-| --- | --- |
-| `non_ascii` | the domain has a character outside ASCII |
-| `cyrillic_characters` | the domain has a Cyrillic letter |
-| `greek_characters` | the domain has a Greek letter |
-| `mixed_scripts` | one label mixes alphabets (a Cyrillic "а" in a Latin `gmail`) |
-| `punycode` | a label starts with `xn--` |
-
-Any other key is a manual indicator (`phishing`, `spam`, `disposable` and `lookalike` have a translation). The labels are in `laravel-auth::indicators`: publish the translations with the `zairakai-translations` tag to change or add a language. A domain in Unicode, in capitals or in punycode gives the same normalized form, and so the same answer from the blocklist and from the DNS check.
-
-</details>
-
-<details>
-<summary>Responses of the auth endpoints</summary>
-
-A request that wants JSON gets the JSON answer, any other request is redirected to the target of the `redirects` key.
-
-| Response | JSON | Redirect (`redirects` key) |
-| --- | --- | --- |
-| Login | `200`, `{"two_factor": false, "intended": ...}` | `login`, to the intended URL first |
-| Logout | `204` | `logout` (`/` by default) |
-| Register | `201` | `register`, to the intended URL first |
-| Two-factor login | `204` | `login`, to the intended URL first |
-| Email verification | `204` | `email-verification`, with `?verified=1` |
-| Password reset | `200`, `{"message": ...}` | `password-reset`, with the status in the session |
-
-</details>
-
-<details>
-<summary>Environment variables</summary>
-
-| Variable | Default | Config key |
-| --- | --- | --- |
-| `ZAIRAKAI_AUTH_CONFIGURE_RUNTIME` | `true` | `configure_runtime` |
-| `ZAIRAKAI_AUTH_LOAD_MIGRATIONS` | `true` | `load_migrations` |
-| `ZAIRAKAI_AUTH_GUARD` | `web` | `fortify.guard` |
-| `ZAIRAKAI_AUTH_PASSWORDS` | `users` | `fortify.passwords` |
-| `ZAIRAKAI_AUTH_PREFIX` | empty | `fortify.prefix` |
-| `ZAIRAKAI_AUTH_DOMAIN` | none | `fortify.domain` |
-| `ZAIRAKAI_AUTH_HOME` | `/dashboard` | `fortify.home` |
-| `ZAIRAKAI_AUTH_VIEWS` | `false` | `fortify.views` |
-| `ZAIRAKAI_AUTH_MIDDLEWARE` | `auth` | `fortify.auth_middleware` |
-| `ZAIRAKAI_AUTH_LOWERCASE_USERNAMES` | `true` | `fortify.lowercase_usernames` |
-| `ZAIRAKAI_AUTH_LOGIN_LIMITER` | `login` | `fortify.limiters.login` |
-| `ZAIRAKAI_AUTH_TWO_FACTOR_LIMITER` | `two-factor` | `fortify.limiters.two-factor` |
-| `ZAIRAKAI_AUTH_USERNAME` | `email` | `fortify.username` |
-| `ZAIRAKAI_AUTH_EMAIL` | `email` | `fortify.email` |
-| `SANCTUM_STATEFUL_DOMAINS` | `localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1` | `sanctum.stateful` |
-| `ZAIRAKAI_AUTH_LOGIN_REDIRECT` | `/dashboard` | `redirects.login` |
-| `ZAIRAKAI_AUTH_LOGOUT_REDIRECT` | `/` | `redirects.logout` |
-| `ZAIRAKAI_AUTH_REGISTER_REDIRECT` | `/dashboard` | `redirects.register` |
-| `ZAIRAKAI_AUTH_PASSWORD_RESET_REDIRECT` | `/login` | `redirects.password-reset` |
-| `ZAIRAKAI_AUTH_VERIFY_EMAIL_REDIRECT` | `/dashboard` | `redirects.email-verification` |
-| `ZAIRAKAI_AUTH_EMAIL_FILTER_ENABLED` | `true` | `email_filter.enabled` |
-| `ZAIRAKAI_AUTH_EMAIL_FILTER_CHECK_DNS` | `true` | `email_filter.check_dns` |
-| `ZAIRAKAI_AUTH_EMAIL_FILTER_CHECK_BLOCKLIST` | `true` | `email_filter.check_blocklist` |
-| `ZAIRAKAI_AUTH_EMAIL_FILTER_CACHE_TTL` | `86400` | `email_filter.cache_ttl` |
-| `ZAIRAKAI_AUTH_EMAIL_FILTER_CACHE_PREFIX` | `laravel-auth:blocked-email-domain:` | `email_filter.cache_prefix` |
-
-</details>
 
 ## Development
 
@@ -204,7 +67,7 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting (
 [![Security Policy][security-badge]][security]
 [![Issues][issues-badge]][issues]
 
-**Made with ❤️ by [Zairakai][ecosystem]**
+**Made by [Zairakai][ecosystem]**
 
 <!-- Reference Links -->
 [pipeline-main-badge]: https://gitlab.com/zairakai/php-packages/laravel-auth/badges/main/pipeline.svg?ignore_skipped=true&key_text=Main

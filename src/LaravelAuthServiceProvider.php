@@ -22,10 +22,19 @@ use Zairakai\LaravelAuth\Services\NativeDnsRecordChecker;
 use Zairakai\LaravelAuth\Support\FortifyFeatureSet;
 use Zairakai\LaravelAuth\Support\StatefulDomains;
 
+/**
+ * Sets up the package. It loads the migration and the translations, publishes the config, the migration and the
+ * translations (the tags zairakai-config, zairakai-migrations and zairakai-translations), writes the settings of
+ * Fortify and Sanctum from the config of the package, and binds the email filter and the responses of the endpoints.
+ */
 class LaravelAuthServiceProvider extends ServiceProvider
 {
     private const string MIGRATION = '2026_04_22_000000_create_blocked_email_domains_table.php';
 
+    /**
+     * Loads the migration (unless load_migrations is false) and the translations, and publishes the config, the
+     * migration and the translations.
+     */
     public function boot(): void
     {
         if ((bool) config('laravel-auth.load_migrations', true)) {
@@ -52,6 +61,10 @@ class LaravelAuthServiceProvider extends ServiceProvider
         }
     }
 
+    /**
+     * Merges the config, writes the settings of Fortify and Sanctum from it (unless configure_runtime is false), and
+     * binds the email filter and the responses of the endpoints.
+     */
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/laravel-auth.php', 'laravel-auth');

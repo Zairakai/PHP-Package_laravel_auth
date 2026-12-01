@@ -19,6 +19,9 @@ class BlockedEmailDomainRepository
         protected EmailDomainNormalizer $emailDomainNormalizer,
     ) {}
 
+    /**
+     * Whether the blocklist has this domain, compared in its normalized form.
+     */
     public function contains(string $domain): bool
     {
         $normalizedDomain = $this->emailDomainNormalizer->normalizeDomain($domain);

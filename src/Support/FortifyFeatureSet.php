@@ -7,6 +7,10 @@ namespace Zairakai\LaravelAuth\Support;
 use Closure;
 use Laravel\Fortify\Features;
 
+/**
+ * Turns the features of the config of the package into the list of the features of Fortify: the simple ones that are
+ * true, and two-factor authentication, which takes options.
+ */
 class FortifyFeatureSet
 {
     /**

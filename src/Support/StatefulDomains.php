@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Zairakai\LaravelAuth\Support;
 
+/**
+ * Reads the stateful domains of Sanctum from the text of the config: domains separated by commas, trimmed, without the
+ * empty ones.
+ */
 class StatefulDomains
 {
     /**

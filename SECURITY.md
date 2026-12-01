@@ -5,7 +5,7 @@
 
 ---
 
-## 🔒 Reporting Vulnerabilities
+## Reporting Vulnerabilities
 
 | Channel | Description | Contact / Link |
 | :--- | :--- | :--- |
@@ -17,7 +17,7 @@ Please **do not disclose vulnerabilities publicly** until they have been reviewe
 
 ---
 
-## 🛡️ Security Features
+## Security Features
 
 ### Protection Layers
 
@@ -28,9 +28,9 @@ Please **do not disclose vulnerabilities publicly** until they have been reviewe
 
 ---
 
-## 🔍 Security Scope
+## Security Scope
 
-`zairakai/laravel-auth` — Headless authentication bridge for Laravel applications using Fortify and Sanctum
+`zairakai/laravel-auth`: Headless authentication bridge for Laravel applications using Fortify and Sanctum
 
 ---
 
