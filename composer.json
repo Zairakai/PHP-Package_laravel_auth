@@ -39,13 +39,13 @@
         "laravel/fortify": "^1.44",
         "laravel/framework": "^12.0 || ^13.45",
         "laravel/sanctum": "^4.5.0",
-        "zairakai/laravel-essentials": "^2.1.0"
+        "zairakai/laravel-essentials": "^2.1.1"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.59",
         "orchestra/testbench": "^10.0 || ^11.3.1",
-        "phpunit/phpunit": "^12.5.45",
-        "zairakai/laravel-dev-tools": "^5.6"
+        "phpunit/phpunit": "^12.5.46",
+        "zairakai/laravel-dev-tools": "^5.7"
     },
     "suggest": {
         "ext-intl": "Reads international domains (UTS #46) in the email filter. Without it a built-in punycode encoder is used, which is not infallible: enabling the extension is strongly recommended",
