@@ -36,15 +36,15 @@
     ],
     "require": {
         "php": "^8.4",
-        "laravel/fortify": "^1.44",
-        "laravel/framework": "^12.0 || ^13.45",
+        "laravel/fortify": "^1.45",
+        "laravel/framework": "^12.0 || ^13.46",
         "laravel/sanctum": "^4.5.0",
         "zairakai/laravel-essentials": "^2.1.1"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.59",
         "orchestra/testbench": "^10.0 || ^11.3.1",
-        "phpunit/phpunit": "^12.5.47",
+        "phpunit/phpunit": "^12.5.48",
         "zairakai/laravel-dev-tools": "^5.8"
     },
     "suggest": {
