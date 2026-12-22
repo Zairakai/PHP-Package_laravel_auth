@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-auth/-/raw/main/assets/banner.png" alt="Laravel Auth: authentication for Laravel with Fortify and Sanctum" width="720">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-auth/-/raw/main/assets/banner.png" width="720" alt="Laravel Auth: authentication for Laravel with Fortify and Sanctum" style="display: block; width: 100%; max-width: 720px; margin: 0 auto;">
 </p>
 
 # Laravel Auth
@@ -59,7 +59,17 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting (
 
 ## Statistics
 
-![Statistics of laravel-auth][stats-card]
+<details>
+<summary>Show the statistics</summary>
+
+<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-auth.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Statistics of laravel-auth" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-auth/activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Activity of laravel-auth" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-auth/punch-card.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Punch card of laravel-auth" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-auth/releases.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Releases of laravel-auth" />
+</p>
+
+</details>
 
 ## Getting Help
 
@@ -100,4 +110,3 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting (
 [dev-tools]: https://gitlab.com/zairakai/php-packages/laravel-dev-tools
 [docs]: https://laravel-auth-279d17.gitlab.io
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
-[stats-card]: https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-auth.svg
