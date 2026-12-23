@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "19c341cb8a0c2b863c3f3e89bc60bfcd",
+    "content-hash": "7ac8908f562fdc172010700bf06d3c30",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -7703,30 +7703,30 @@
         },
         {
             "name": "zairakai/laravel-essentials",
-            "version": "2.1.4",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://gitlab.com/zairakai/php-packages/laravel-essentials.git",
-                "reference": "01d0518fd41477333f660b9bebf5dc49d6bb9705"
+                "reference": "abec63d7aa213216943bb295a1b68a169d16c309"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/zairakai%2Fphp-packages%2Flaravel-essentials/repository/archive.zip?sha=01d0518fd41477333f660b9bebf5dc49d6bb9705",
-                "reference": "01d0518fd41477333f660b9bebf5dc49d6bb9705",
+                "url": "https://gitlab.com/api/v4/projects/zairakai%2Fphp-packages%2Flaravel-essentials/repository/archive.zip?sha=abec63d7aa213216943bb295a1b68a169d16c309",
+                "reference": "abec63d7aa213216943bb295a1b68a169d16c309",
                 "shasum": ""
             },
             "require": {
                 "illuminate/collections": "^12.0 || ^13.0",
                 "illuminate/support": "^12.0 || ^13.0",
-                "laravel/framework": "^12.0 || ^13.48",
+                "laravel/framework": "^12.0 || ^13.49",
                 "php": "^8.4",
                 "spatie/laravel-collection-macros": "^7.0 || ^8.1.1"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.59.0",
-                "orchestra/testbench": "^10.0 || ^11.5.0",
+                "orchestra/testbench": "^10.0 || ^11.5.1",
                 "phpunit/phpunit": "^12.5.50",
-                "zairakai/laravel-dev-tools": "^5.10"
+                "zairakai/laravel-dev-tools": "^5.12"
             },
             "suggest": {
                 "ergebnis/composer-normalize": "Automated composer.json normalization"
@@ -7811,7 +7811,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-21T10:06:56+00:00"
+            "time": "2026-12-22T20:15:55+00:00",
+            "published-time": "2026-12-22T19:26:43+00:00"
         }
     ],
     "packages-dev": [
