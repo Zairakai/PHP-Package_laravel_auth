@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "38a9f95e5028ce1bd91c3a623fc52dbc",
+    "content-hash": "454ea8da79e86dbbb56734258a20af25",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -14440,16 +14440,16 @@
         },
         {
             "name": "zairakai/laravel-dev-tools",
-            "version": "5.12.1",
+            "version": "5.13.0",
             "source": {
                 "type": "git",
                 "url": "https://gitlab.com/zairakai/php-packages/laravel-dev-tools.git",
-                "reference": "ac19bf664b60eeeb7cb0ba8b4488c19cc5a3b768"
+                "reference": "496a1c43d42b54622afb7c2d2d7a0f0625dd954f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/zairakai%2Fphp-packages%2Flaravel-dev-tools/repository/archive.zip?sha=ac19bf664b60eeeb7cb0ba8b4488c19cc5a3b768",
-                "reference": "ac19bf664b60eeeb7cb0ba8b4488c19cc5a3b768",
+                "url": "https://gitlab.com/api/v4/projects/zairakai%2Fphp-packages%2Flaravel-dev-tools/repository/archive.zip?sha=496a1c43d42b54622afb7c2d2d7a0f0625dd954f",
+                "reference": "496a1c43d42b54622afb7c2d2d7a0f0625dd954f",
                 "shasum": ""
             },
             "require": {
@@ -14459,7 +14459,7 @@
                 "nikic/php-parser": "^5.10",
                 "php": "^8.4",
                 "phpmetrics/phpmetrics": "^2.12",
-                "rector/rector": "^2.9.7",
+                "rector/rector": "^2.9.8",
                 "stanislas-poisson/php-dev-tools": "^2.2.0"
             },
             "require-dev": {
@@ -14469,8 +14469,8 @@
                 "illuminate/database": "^12.0 || ^13.0",
                 "illuminate/filesystem": "^12.0 || ^13.0",
                 "illuminate/support": "^12.0 || ^13.0",
-                "orchestra/testbench": "^10.0 || ^11.5.0",
-                "phpunit/phpunit": "^12.5.50"
+                "orchestra/testbench": "^10.0 || ^11.5.1",
+                "phpunit/phpunit": "^12.5.51"
             },
             "suggest": {
                 "enlightn/enlightn": "Security and performance analysis (Laravel apps only)",
@@ -14554,8 +14554,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-27T13:05:43+00:00",
-            "published-time": "2026-12-27T12:12:29+00:00"
+            "time": "2026-12-29T05:23:05+00:00",
+            "published-time": "2026-12-29T04:31:57+00:00"
         }
     ],
     "aliases": [],
