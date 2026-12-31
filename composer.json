@@ -37,14 +37,14 @@
     "require": {
         "php": "^8.4",
         "laravel/fortify": "^1.45",
-        "laravel/framework": "^12.0 || ^13.49",
+        "laravel/framework": "^12.0 || ^13.50",
         "laravel/sanctum": "^4.5.0",
         "zairakai/laravel-essentials": "^2.1.4 || ^3.0.1"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.59",
         "orchestra/testbench": "^10.0 || ^11.5.1",
-        "phpunit/phpunit": "^12.5.51",
+        "phpunit/phpunit": "^12.5.52",
         "zairakai/laravel-dev-tools": "^5.13.0"
     },
     "suggest": {
